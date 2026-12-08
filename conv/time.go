@@ -5,8 +5,11 @@ import (
 )
 
 const (
-	dateLayout     = "2006-01-02"
-	timeLayout     = "15:04:05"
+	dateLayout = "2006-01-02"
+	// timeLayout is RFC 3339 full-time, see RFC 3339, section 5.6.
+	// The offset is mandatory: without it the value is a partial-time,
+	// which is not a valid representation of the "time" format.
+	timeLayout     = "15:04:05Z07:00"
 	httpDateLayout = "Mon, 02 Jan 2006 15:04:05 GMT"
 )
 
